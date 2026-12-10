@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Notebook 1.0.1</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Dashboard View -->
+    <div id="dashboard" class="view active">
+      <header class="dashboard-header">
+        <h1>📚 My Notebooks</h1>
+        <div class="header-actions">
+          <button id="createSectionBtn" class="btn btn-secondary">
+            + New Section
+          </button>
+          <button id="createNotebookBtn" class="btn btn-primary">
+            + New Notebook
+          </button>
+        </div>
+      </header>
+
+      <div id="sectionsContainer" class="sections-container">
+        <!-- Sections will be dynamically added here -->
+      </div>
+    </div>
+
+    <!-- Notebook Editor View -->
+    <div id="notebookView" class="view">
+      <header class="editor-header">
+        <button id="backToDashboard" class="btn btn-icon">← Back</button>
+        <h2 id="notebookTitle">Notebook Title</h2>
+        <div class="page-info">
+          Page <span id="currentPage">1</span> of <span id="totalPages">1</span>
+        </div>
+      </header>
+
+      <!-- Page Sidebar -->
+      <div class="editor-container">
+        <div id="pageSidebar" class="page-sidebar">
+          <div class="sidebar-header">
+            <h3>Pages</h3>
+            <button id="toggleSidebar" class="btn-toggle">◀</button>
+          </div>
+          <div id="pageList" class="page-list">
+            <!-- Page thumbnails will be added here -->
+          </div>
+        </div>
+
+        <div class="editor-main">
+          <!-- Editor Toolbar -->
+          <div class="editor-toolbar">
+            <div class="toolbar-group">
+              <button class="toolbar-btn" data-command="bold" title="Bold">
+                <strong>B</strong>
+              </button>
+              <button class="toolbar-btn" data-command="italic" title="Italic">
+                <em>I</em>
+              </button>
+              <button
+                class="toolbar-btn"
+                data-command="underline"
+                title="Underline"
+              >
+                <u>U</u>
+              </button>
+            </div>
+
+            <div class="toolbar-separator"></div>
+
+            <div class="toolbar-group">
+              <select class="toolbar-select" id="fontFamily">
+                <option value="Arial">Arial</option>
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Courier New">Courier New</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Verdana">Verdana</option>
+              </select>
+              <select class="toolbar-select" id="fontSize">
+                <option value="1">Small</option>
+                <option value="3" selected>Normal</option>
+                <option value="5">Large</option>
+                <option value="7">Huge</option>
+              </select>
+            </div>
+
+            <div class="toolbar-separator"></div>
+
+            <div class="toolbar-group">
+              <input
+                type="color"
+                id="textColor"
+                class="toolbar-color"
+                title="Text Color"
+                value="#000000"
+              />
+              <input
+                type="color"
+                id="highlightColor"
+                class="toolbar-color"
+                title="Highlight"
+                value="#ffff00"
+              />
+            </div>
+
+            <div class="toolbar-separator"></div>
+
+            <div class="toolbar-group">
+              <button
+                class="toolbar-btn"
+                data-command="insertUnorderedList"
+                title="Bullet List"
+              >
+                • List
+              </button>
+              <button
+                class="toolbar-btn"
+                data-command="insertOrderedList"
+                title="Numbered List"
+              >
+                1. List
+              </button>
+              <button class="toolbar-btn" id="checklistBtn" title="Checklist">
+                ☑ List
+              </button>
+            </div>
+
+            <div class="toolbar-separator"></div>
+
+            <div class="toolbar-group">
+              <button
+                class="toolbar-btn"
+                data-command="justifyLeft"
+                title="Align Left"
+              >
+                ≡
+              </button>
+              <button
+                class="toolbar-btn"
+                data-command="justifyCenter"
+                title="Align Center"
+              >
+                ≡
+              </button>
+              <button
+                class="toolbar-btn"
+                data-command="justifyRight"
+                title="Align Right"
+              >
+                ≡
+              </button>
+            </div>
+
+            <div class="toolbar-separator"></div>
+
+            <div class="toolbar-group">
+              <button class="toolbar-btn" data-command="indent" title="Indent">
+                →
+              </button>
+              <button
+                class="toolbar-btn"
+                data-command="outdent"
+                title="Outdent"
+              >
+                ←
+              </button>
+            </div>
+
+            <div class="toolbar-separator"></div>
+
+            <div class="toolbar-group">
+              <button
+                class="toolbar-btn"
+                id="insertLineBtn"
+                title="Insert Line"
+              >
+                ─ Line
+              </button>
+              <button
+                class="toolbar-btn"
+                id="insertRectBtn"
+                title="Insert Rectangle"
+              >
+                ▭ Rect
+              </button>
+              <button
+                class="toolbar-btn"
+                id="insertCircleBtn"
+                title="Insert Circle"
+              >
+                ○ Circle
+              </button>
+            </div>
+          </div>
+
+          <!-- Editor Content -->
+          <div id="editorContent" class="editor-content" contenteditable="true">
+            <p>Start writing...</p>
+          </div>
+
+          <!-- Canvas for drawing (hidden by default) -->
+          <canvas id="drawingCanvas" class="drawing-canvas"></canvas>
+
+          <!-- Page Navigation -->
+          <div class="page-navigation">
+            <div class="nav-left">
+              <button id="prevPageBtn" class="btn btn-icon" disabled>
+                ← Prev
+              </button>
+              <!-- Floating toggle button moved here -->
+              <button
+                id="floatingToggle"
+                class="btn btn-icon"
+                style="display: none"
+              >
+                ☰ Pages
+              </button>
+            </div>
+            <div class="nav-right">
+              <button id="searchBtn" class="btn btn-secondary">
+                🔍 Search
+              </button>
+              <button id="newPageBtn" class="btn btn-secondary">
+                + New Page
+              </button>
+              <button id="lastPageBtn" class="btn btn-secondary">
+                Last Page
+              </button>
+              <button id="nextPageBtn" class="btn btn-icon">Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Notebook Modal -->
+    <div id="createNotebookModal" class="modal">
+      <div class="modal-content">
+        <h3>Create New Notebook</h3>
+        <input
+          type="text"
+          id="notebookNameInput"
+          placeholder="Notebook name"
+          class="input"
+        />
+        <select id="sectionSelect" class="input">
+          <!-- Options will be populated dynamically -->
+        </select>
+        <div class="modal-actions">
+          <button id="cancelNotebookBtn" class="btn btn-secondary">
+            Cancel
+          </button>
+          <button id="confirmNotebookBtn" class="btn btn-primary">
+            Create
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Section Modal -->
+    <div id="createSectionModal" class="modal">
+      <div class="modal-content">
+        <h3>Create New Section</h3>
+        <input
+          type="text"
+          id="sectionNameInput"
+          placeholder="Section name"
+          class="input"
+        />
+        <div class="modal-actions">
+          <button id="cancelSectionBtn" class="btn btn-secondary">
+            Cancel
+          </button>
+          <button id="confirmSectionBtn" class="btn btn-primary">Create</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="searchModal" class="modal">
+      <div class="modal-content">
+        <h3>Search in Notebook</h3>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search..."
+          class="input"
+        />
+        <div id="searchResults" class="search-results">
+          <!-- Search results will appear here -->
+        </div>
+        <div class="modal-actions">
+          <button id="closeSearchBtn" class="btn btn-secondary">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rename Notebook Modal -->
+    <div id="renameModal" class="modal">
+      <div class="modal-content">
+        <h3>Rename Notebook</h3>
+        <input
+          type="text"
+          id="renameInput"
+          placeholder="New name"
+          class="input"
+        />
+        <div class="modal-actions">
+          <button id="cancelRenameBtn" class="btn btn-secondary">Cancel</button>
+          <button id="confirmRenameBtn" class="btn btn-primary">Rename</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

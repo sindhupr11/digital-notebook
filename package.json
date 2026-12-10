@@ -1,0 +1,64 @@
+{
+  "name": "digital-notebook",
+  "version": "1.0.0",
+  "description": "A desktop digital notebook application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux"
+  },
+  "keywords": [
+    "notebook",
+    "electron",
+    "desktop"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^39.2.6",
+    "electron-builder": "^26.7.0"
+  },
+  "build": {
+    "appId": "com.digitalnotebook.app",
+    "productName": "Digital Notebook",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "build/icon.icns"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Office"
+    },
+    "files": [
+      "**/*",
+      "!**/*.md",
+      "!test-electron.js",
+      "!DESKTOP_APP_GUIDE.md",
+      "!FUNCTIONALITY_DOCUMENTATION.md",
+      "!prompt.txt"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    }
+  }
+}
